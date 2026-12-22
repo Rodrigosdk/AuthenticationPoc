@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <UserSecretsId>28c503a7-4e74-4a80-b3db-4024f04f50af</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AuthenticationPoc.Application\AuthenticationPoc.Application.csproj"/>
+        <ProjectReference Include="..\AuthenticationPoc.Infrastructure\AuthenticationPoc.Infrastructure.csproj"/>
+        <ProjectReference Include="..\..\Shared\AuthenticationPoc.Exception\AuthenticationPoc.Exception.csproj"/>
+    </ItemGroup>
+
+</Project>

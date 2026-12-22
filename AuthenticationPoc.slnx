@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/AuthenticationPoc.Api/AuthenticationPoc.Api.csproj" />
+    <Project Path="src/Backend/AuthenticationPoc.Application/AuthenticationPoc.Application.csproj" />
+    <Project Path="src/Backend/AuthenticationPoc.Domain/AuthenticationPoc.Domain.csproj" />
+    <Project Path="src/Backend/AuthenticationPoc.Infrastructure/AuthenticationPoc.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/AuthenticationPoc.Communication/AuthenticationPoc.Communication.csproj" />
+    <Project Path="src/Shared/AuthenticationPoc.Exception/AuthenticationPoc.Exception.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/src/">
+    <Project Path="tests/src/CommonTestUtilities/CommonTestUtilities.csproj" />
+    <Project Path="tests/src/AuthenticationPoc.Api.IntegrationTests/AuthenticationPoc.Api.IntegrationTests.csproj" />
+    <Project Path="tests/src/AuthenticationPoc.Application.Tests/AuthenticationPoc.Application.Tests.csproj" />
+    <Project Path="tests/src/AuthenticationPoc.Domain.Tests/AuthenticationPoc.Domain.Tests.csproj" />
+    <Project Path="tests/src/AuthenticationPoc.Infrastructure.Tests/AuthenticationPoc.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

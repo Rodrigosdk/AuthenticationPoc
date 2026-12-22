@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\AuthenticationPoc.Domain\AuthenticationPoc.Domain.csproj"/>
+        <ProjectReference Include="..\..\Shared\AuthenticationPoc.Communication\AuthenticationPoc.Communication.csproj"/>
+        <ProjectReference Include="..\..\Shared\AuthenticationPoc.Exception\AuthenticationPoc.Exception.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"/>
+    </ItemGroup>
+
+</Project>
