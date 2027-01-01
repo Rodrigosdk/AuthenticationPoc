@@ -72,6 +72,25 @@ public class AuthenticationTests(AuthenticationPocApplicationFactory factory) : 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
+    [Fact(DisplayName = nameof(Deve_PermitirAcessoAoProprioPerfil_Quando_UsarTokenRecebidoAoCadastrar))]
+    [Trait("Integration", "Autenticação - Acesso")]
+    public async Task Deve_PermitirAcessoAoProprioPerfil_Quando_UsarTokenRecebidoAoCadastrar()
+    {
+        var registration = RequestUserJsonBuilder.Build();
+        var registerResponse = await PostWithoutToken("/api/auth/register", registration);
+        registerResponse.StatusCode.ShouldBe(HttpStatusCode.Created);
+        var registered =
+            await registerResponse.Content.ReadFromJsonAsync<ResponseRegisteredUserJson>(TestJson.Options);
+        registered.ShouldNotBeNull();
+
+        var response = await GetWithToken(ProtectedUri, registered.Tokens.AccessToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var profile = await response.Content.ReadFromJsonAsync<ResponseUserProfileJson>(TestJson.Options);
+        profile.ShouldNotBeNull();
+        profile.Email.ShouldBe(registration.Email.ToLowerInvariant());
+    }
+
     [Fact(DisplayName = nameof(Deve_PermitirAcessoSemToken_Quando_ConsultarSaude))]
     [Trait("Integration", "Autenticação - Acesso")]
     public async Task Deve_PermitirAcessoSemToken_Quando_ConsultarSaude()

@@ -4,6 +4,7 @@ using AuthenticationPoc.Domain.Entities;
 using AuthenticationPoc.Domain.Repositories;
 using AuthenticationPoc.Domain.Repositories.Users;
 using AuthenticationPoc.Domain.Security.PasswordHashing;
+using AuthenticationPoc.Domain.Security.Tokens;
 using AuthenticationPoc.Domain.Validations;
 using AuthenticationPoc.Exception;
 using AuthenticationPoc.Exception.Exception;
@@ -14,6 +15,7 @@ internal class RegisterUserUseCase(
     IUsersWriteOnlyRepository usersWriteOnlyRepository,
     IUsersReadOnlyRepository usersReadOnlyRepository,
     IPasswordHashing passwordHashing,
+    IAccessTokenGenerator accessTokenGenerator,
     IUnitOfWork unitOfWork) : IRegisterUserUseCase
 {
     public async Task<ResponseRegisteredUserJson> ExecuteAsync(RequestUserJson request,
@@ -31,8 +33,17 @@ internal class RegisterUserUseCase(
 
         await usersWriteOnlyRepository.AddAsync(user);
         await unitOfWork.CommitAsync(cancellationToken);
-
-        return new ResponseRegisteredUserJson { Nome = request.Nome };
+        
+        var accessToken = accessTokenGenerator.Generate(user.Id);
+        
+        return new ResponseRegisteredUserJson
+        {
+            Nome = request.Nome,
+            Tokens = new ResponseTokenJson()
+            {
+                AccessToken = accessToken.Token
+            }
+        };
     }
 
     private static void Validate(RequestUserJson request)
