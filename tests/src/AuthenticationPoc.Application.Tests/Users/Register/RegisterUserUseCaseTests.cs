@@ -4,9 +4,12 @@ using CommonTestUtilities.Requests;
 using CommonTestUtilities.Security;
 using AuthenticationPoc.Application.Users.Register;
 using AuthenticationPoc.Communication.Requests;
+using AuthenticationPoc.Domain.Entities;
+using AuthenticationPoc.Domain.Repositories.Users;
 using AuthenticationPoc.Domain.Validations;
 using AuthenticationPoc.Exception;
 using AuthenticationPoc.Exception.Exception;
+using Moq;
 using Shouldly;
 using Xunit.Sdk;
 
@@ -25,6 +28,24 @@ public class RegisterUserUseCaseTests
 
         result.ShouldNotBeNull();
         result.Nome.ShouldBe(request.Nome);
+    }
+
+    [Fact(DisplayName = nameof(Deve_RetornarTokenDoUsuarioCriado_Quando_RequisicaoForValida))]
+    [Trait("Application", "Users - Register")]
+    public async Task Deve_RetornarTokenDoUsuarioCriado_Quando_RequisicaoForValida()
+    {
+        User? created = null;
+        var usersWriteOnlyRepository = UsersWriteOnlyRepositoryBuilder.Build();
+        Mock.Get(usersWriteOnlyRepository)
+            .Setup(repository => repository.AddAsync(It.IsAny<User>()))
+            .Callback((User user) => created = user)
+            .Returns(Task.CompletedTask);
+        var useCase = CreateUseCase(usersWriteOnlyRepository: usersWriteOnlyRepository);
+
+        var result = await useCase.ExecuteAsync(RequestUserJsonBuilder.Build());
+
+        created.ShouldNotBeNull();
+        result.Tokens.AccessToken.ShouldBe(AccessTokenGeneratorBuilder.TokenFor(created.Id));
     }
 
     [Fact(DisplayName = nameof(Deve_LancarValidacao_Quando_JaExistirUsuarioAtivoComMesmoEmail))]
@@ -123,7 +144,9 @@ public class RegisterUserUseCaseTests
         });
     }
 
-    private static RegisterUserUseCase CreateUseCase(bool emailInUse = false)
+    private static RegisterUserUseCase CreateUseCase(
+        bool emailInUse = false,
+        IUsersWriteOnlyRepository? usersWriteOnlyRepository = null)
     {
         var usersReadOnlyRepositoryBuilder = new UsersReadOnlyRepositoryBuilder();
 
@@ -131,9 +154,10 @@ public class RegisterUserUseCaseTests
             usersReadOnlyRepositoryBuilder.ExistActiveWithEmail();
 
         return new RegisterUserUseCase(
-            UsersWriteOnlyRepositoryBuilder.Build(),
+            usersWriteOnlyRepository ?? UsersWriteOnlyRepositoryBuilder.Build(),
             usersReadOnlyRepositoryBuilder.Build(),
             new PasswordHashingBuilder().Build(),
+            AccessTokenGeneratorBuilder.Build(),
             UnitOfWorkBuilder.Build());
     }
 }
